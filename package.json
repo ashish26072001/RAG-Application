@@ -5,13 +5,26 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "start": "node server.js",
+    "dev": "concurrently -k -n api,web \"node server.js\" \"vite --host 127.0.0.1\"",
+    "build": "vite build",
+    "preview": "vite preview",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
     "@google/genai": "^3.8.0",
+    "@qdrant/js-client-rest": "^1.20.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "multer": "^2.5.0",
-    "pdf-parse": "^1.1.1"
+    "pdf-parse": "^1.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "vite": "^6.3.5"
   }
 }
