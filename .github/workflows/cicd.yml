@@ -9,7 +9,7 @@ on:
 
 # Shared image name; the Docker Hub username is supplied from a repository secret.
 env:
-  IMAGE_NAME: ragApplication
+  IMAGE_NAME: ragapplication
 
 # A job is a group of steps executed together on one runner.
 jobs:
