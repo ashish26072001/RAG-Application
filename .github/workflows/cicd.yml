@@ -80,7 +80,7 @@ jobs:
             docker run -d \
               --name rag-application-backend \
               --restart unless-stopped \
-              -p 4000:3000 \
+              -p 8000:3000 \
               -e PORT=3000 \
               -e FRONTEND_ORIGIN="${{ secrets.FRONTEND_ORIGIN }}" \
               -e GOOGLE_API_KEY="${{ secrets.GOOGLE_API_KEY }}" \
