@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "concurrently -k -n api,web \"node server.js\" \"vite --host 127.0.0.1\"",
-    "build": "vite build",
+    "build": "npm run build:server",
+    "build:server": "esbuild server.js --bundle --platform=node --format=esm --packages=external --outfile=dist.js",
     "preview": "vite preview",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.4.1",
     "concurrently": "^9.1.2",
+    "esbuild": "^0.25.12",
     "vite": "^6.3.5"
   }
 }
