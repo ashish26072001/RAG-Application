@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+
 const suggestions = [
   "Summarize the key ideas",
   "What are the main findings?",
@@ -117,7 +119,7 @@ export default function App() {
         setLoadingPhase("indexing");
         const formData = new FormData();
         formData.append("file", file);
-        const uploadResponse = await fetch("/upload", {
+        const uploadResponse = await fetch(`${API_BASE_URL}/upload`, {
           method: "POST",
           body: formData,
         });
@@ -135,7 +137,7 @@ export default function App() {
       }
 
       setLoadingPhase("asking");
-      const response = await fetch("/ask", {
+      const response = await fetch(`${API_BASE_URL}/ask`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
