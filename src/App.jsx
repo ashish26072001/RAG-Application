@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 const suggestions = [
   "Summarize the key ideas",
@@ -90,6 +91,10 @@ export default function App() {
 
   function chooseFile(nextFile) {
     if (!nextFile) return;
+    if (nextFile.size > MAX_FILE_SIZE) {
+      setError("Please upload a PDF less than 10 MB.");
+      return;
+    }
     if (
       nextFile.type !== "application/pdf" &&
       !nextFile.name.toLowerCase().endsWith(".pdf")
