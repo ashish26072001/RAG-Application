@@ -14,9 +14,10 @@ const pdfParse = require("pdf-parse");
 const app = express();
 const allowedOrigins = [
   process.env.FRONTEND_ORIGIN,
-  "https://rag-application-bice.vercel.app/",
-  "https://rag-application-bice.vercel.app/",
-].filter(Boolean);
+  "https://rag-application-bice.vercel.app",
+]
+  .filter(Boolean)
+  .map((origin) => origin.replace(/\/+$/, ""));
 
 const upload = multer({ storage: multer.memoryStorage() });
 app.use(
