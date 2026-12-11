@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
@@ -88,18 +88,32 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [loadingPhase, setLoadingPhase] = useState("");
   const [dragging, setDragging] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timeoutId = window.setTimeout(() => setToast(null), 4000);
+    return () => window.clearTimeout(timeoutId);
+  }, [toast]);
 
   function chooseFile(nextFile) {
     if (!nextFile) return;
-    if (nextFile.size > MAX_FILE_SIZE) {
-      setError("Please upload a PDF less than 10 MB.");
+    if (nextFile.size >= MAX_FILE_SIZE) {
+      setError("");
+      setToast({
+        message: "Please upload a PDF less than 10 MB.",
+        id: Date.now(),
+      });
+      if (inputRef.current) inputRef.current.value = "";
       return;
     }
     if (
       nextFile.type !== "application/pdf" &&
       !nextFile.name.toLowerCase().endsWith(".pdf")
     ) {
-      setError("Please choose a PDF file.");
+      setError("");
+      setToast({ message: "Please choose a PDF file.", id: Date.now() });
+      if (inputRef.current) inputRef.current.value = "";
       return;
     }
 
@@ -107,6 +121,7 @@ export default function App() {
     setDocumentId("");
     setAnswer("");
     setError("");
+    setToast(null);
   }
 
   async function handleSubmit(event) {
@@ -184,6 +199,23 @@ export default function App() {
           Your documents, understood
         </div>
       </header>
+
+      {toast && (
+        <div className="toast" key={toast.id} role="alert">
+          <span className="toast-indicator" aria-hidden="true">
+            !
+          </span>
+          <span>{toast.message}</span>
+          <button
+            className="toast-dismiss"
+            type="button"
+            aria-label="Dismiss notification"
+            onClick={() => setToast(null)}
+          >
+            <Icon name="close" size={16} />
+          </button>
+        </div>
+      )}
 
       <section className="hero">
         <div className="hero-copy">

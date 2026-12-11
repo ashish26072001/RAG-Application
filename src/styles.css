@@ -94,6 +94,57 @@ button {
   letter-spacing: 0.1px;
 }
 
+.toast {
+  position: fixed;
+  z-index: 10;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  width: min(390px, calc(100vw - 32px));
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+  border: 1px solid #f1d6dc;
+  border-radius: 12px;
+  color: #713e49;
+  background: #fffafb;
+  box-shadow: 0 12px 32px rgba(62, 39, 49, 0.16);
+  font-size: 13px;
+  animation: rise-in 200ms ease both;
+}
+
+.toast-indicator {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #c65e72;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.toast-dismiss {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-left: auto;
+  border: 0;
+  border-radius: 7px;
+  color: #9c717a;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toast-dismiss:hover {
+  color: #713e49;
+  background: #fcebef;
+}
+
 .status-dot,
 .lock-dot {
   width: 7px;
@@ -805,6 +856,11 @@ p {
 }
 
 @media (max-width: 520px) {
+  .toast {
+    top: 14px;
+    right: 14px;
+  }
+
   .app-shell {
     width: calc(100% - 28px);
   }
